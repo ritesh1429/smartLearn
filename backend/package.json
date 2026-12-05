@@ -1,19 +1,23 @@
 {
-  "name": "placement-readiness-backend",
-  "version": "1.0.0",
-  "description": "Backend API for Placement Readiness & Skill Gap Analysis System",
+  "name": "smartlearn-backend",
+  "version": "2.0.0",
+  "description": "Unified Backend API for SmartLearn AI Academic Support & Placement Platform",
   "type": "module",
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "axios": "^1.16.1",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
+    "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.3.3"
+    "mongoose": "^9.3.3",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
   }
 }

@@ -1,103 +1,37 @@
-# 🎯 Placement Readiness App
+# SmartLearn — AI Academic Support & Placement Readiness Platform
 
-> A full-stack web application that evaluates engineering students' placement readiness by combining their academic profile with a proctored technical test across 5 CS core subjects — and delivers AI-driven recommendations on skill gaps.
+SmartLearn unifies **SmartLearn (AI-Based Academic Support Platform)** as the primary study workspace with the **Placement Readiness & Coding Prep** suite in one full-stack MERN + Google Gemini application.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://placement-readiness-five.vercel.app/)
+## Core Modules
 
----
+### SmartLearn AI Study Studio (Main Focus)
+- **PDF Document Hub**: Upload academic PDFs, extract and chunk text (`pdf-parse`), and view documents inline.
+- **AI Document Chat**: Ask questions grounded in your uploaded PDF context via Google Gemini (`gemini-3.5-flash-lite`).
+- **AI Summaries & Concept Explainer**: Generate structured summaries and clear explanations for difficult topics.
+- **AI Flashcards**: Auto-generate revision flashcards with review tracking and starred favorites.
+- **AI Quiz Generator**: Generate MCQ quizzes from any document with instant scoring and explanations.
 
-## 🚀 Live Demo
+### Integrated Placement & Technical Prep
+- **Readiness Analyzer**: Evaluate CGPA, DSA solved count, projects, internships, and certifications.
+- **Proctored Technical Test**: 5-subject full-screen CS MCQ test (OS, CN, DBMS, OOP, DSA) with timer and gap analysis.
+- **Subject Roadmaps**: Interactive CS core roadmaps with MongoDB-persisted topic progress.
+- **Coding Arena**: Monaco code editor + Judge0 execution against test cases.
+- **Company-Specific Prep**: Targeted interview question banks with admin management.
 
-🔗 **[https://placement-readiness-five.vercel.app/](https://placement-readiness-five.vercel.app/)**
+## Tech Stack
+- **Frontend**: React 19, Vite, Tailwind CSS v4, Framer Motion, Monaco Editor, Lucide Icons
+- **Backend**: Node.js, Express 5, Mongoose, Multer, `pdf-parse`, JWT, bcrypt
+- **Database**: MongoDB Atlas (`Placement-Readiness` cluster)
+- **AI**: Google Gemini (`@google/genai`, `gemini-3.5-flash-lite`)
 
----
-
-## ✨ Features
-
-- 🔐 **User Authentication** — Secure JWT-based login & registration with bcrypt password hashing
-- 📋 **Profile Assessment** — Evaluates CGPA, DSA problems solved, projects, internships & certifications
-- 🧪 **Proctored Technical Test** — Full-screen MCQ test across OS, CN, DBMS, OOP & DSA with a 30-minute timer and auto-submit on fullscreen violation
-- 📊 **Readiness Score Dashboard** — Weighted scoring algorithm combining profile + technical performance
-- 💡 **Personalized Recommendations** — Identifies weak areas and suggests improvement actions
-- 🗺️ **Subject Roadmaps** — Structured syllabus for all CS core subjects
-- 🏢 **Company-Specific Prep** — Interview tips filtered by target company
-- 📈 **Progress Tracking** — Marks completed topics, persisted in MongoDB
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | React 18 + Vite |
-| **Routing** | React Router v6 |
-| **Animations** | Framer Motion |
-| **Icons** | Lucide React |
-| **Backend** | Node.js + Express |
-| **Database** | MongoDB Atlas + Mongoose |
-| **Auth** | JWT + bcrypt |
-| **Deployment** | Vercel (Frontend) |
-
----
-
-## 🗂️ Project Structure
-
-```
-placement-readiness-app/
-├── frontend/          # React + Vite SPA
-│   └── src/
-│       ├── pages/     # LandingPage, AuthPage, TechnicalTest, ResultsDashboard, etc.
-│       ├── components/# Navbar
-│       └── data/      # Question bank
-└── backend/           # Express REST API
-    ├── models/        # User, Assessment, Contribution (Mongoose schemas)
-    └── utils/         # DB connection
-```
-
----
-
-## ⚙️ Local Setup
-
-### Prerequisites
-- Node.js v18+
-- MongoDB Atlas account (or local MongoDB)
-
-### Backend
+## Running Locally
+### Backend (`backend/`)
 ```bash
-cd backend
 npm install
-# Create a .env file with:
-# MONGO_URI=your_mongodb_connection_string
-# JWT_SECRET=your_secret_key
-# PORT=5000
 npm start
 ```
-
-### Frontend
+### Frontend (`frontend/`)
 ```bash
-cd frontend
 npm install
-# Create a .env file with:
-# VITE_API_BASE=http://localhost:5000
 npm run dev
 ```
-
----
-
-## 📡 API Endpoints
-
-| Method | Route | Auth | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | No | Register new user |
-| POST | `/api/auth/login` | No | Login, returns JWT |
-| GET | `/api/auth/me` | ✅ | Get current user |
-| POST | `/api/assessments` | ✅ | Save test result |
-| GET | `/api/dashboard` | ✅ | Fetch test history |
-| GET | `/api/progress` | ✅ | Get completed topics |
-| POST | `/api/progress` | ✅ | Update topic progress |
-
----
-
-## 👨‍💻 Author
-
-Built with ❤️ for placement preparation.

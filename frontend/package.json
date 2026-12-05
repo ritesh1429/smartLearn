@@ -1,7 +1,7 @@
 {
-  "name": "placement-readiness-frontend",
-  "version": "1.0.0",
-  "description": "Frontend React app for Placement Readiness & Skill Gap Analysis System",
+  "name": "smartlearn-frontend",
+  "version": "2.0.0",
+  "description": "Unified Frontend React App for SmartLearn AI Academic Support & Placement Platform",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,12 +12,20 @@
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.7.0",
+    "moment": "^2.31.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
+    "react-hot-toast": "^2.6.1",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.13.2",
-    "recharts": "^3.8.1"
+    "react-syntax-highlighter": "^16.1.2",
+    "recharts": "^3.8.1",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

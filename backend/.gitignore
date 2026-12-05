@@ -7,6 +7,7 @@ yarn-error.log*
 
 node_modules
 .env
+uploads/
 
 # Editor directories and files
 .vscode/*

@@ -1,165 +1,158 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, TrendingUp, ChevronRight } from 'lucide-react';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "../context/AuthContext";
+import {
+  BrainCircuit,
+  FileText,
+  MessageSquare,
+  Sparkles,
+  BookOpen,
+  Target,
+  Code2,
+  Building2,
+  Map,
+  Search,
+  TrendingUp,
+  ChevronRight,
+  ArrowRight,
+} from "lucide-react";
 
-// --- DATA STRUCTURES ---
-
-const trendingTopics = ['DSA', 'Google', 'TCS Ninja', 'Zoho', 'Wipro WILP', 'Arrays', 'Logical Reasoning', 'Amazon', 'DBMS', 'Operating Systems'];
-
-const essentialsTabs = ['Aptitude', 'Programming', 'Company Specific', 'Resources'];
-
-const aptitudeCategories = [
-  'Quantitative Aptitude', 'Logical Reasoning', 'Data Interpretation', 
-  'Verbal Ability', 'Non Verbal Reasoning'
+const trendingTopics = [
+  "AI PDF Chat",
+  "Flashcards",
+  "DSA",
+  "Google",
+  "TCS Ninja",
+  "Operating Systems",
+  "DBMS",
+  "Coding Arena",
 ];
 
-const quantTopics = {
-  'Quantitative Aptitude': ['Ages', 'Percentages', 'Averages', 'Profit and Loss', 'Time and Work'],
-  'Logical Reasoning': ['Blood Relations', 'Direction Sense', 'Coding-Decoding', 'Number Series', 'Syllogism'],
-  'Data Interpretation': ['Bar Graphs', 'Line Charts', 'Pie Charts', 'Tabular Data', 'Radar Graphs'],
-  'Verbal Ability': ['Synonyms', 'Antonyms', 'Sentence Reading', 'Comprehension', 'Error Spotting'],
-  'Non Verbal Reasoning': ['Cubes and Dice', 'Mirror Images', 'Water Images', 'Pattern Completion', 'Paper Folding']
-};
+const essentialsTabs = ["AI Study Studio", "Aptitude", "Programming", "Company Specific"];
 
-const progCategories = [
-  'Data Structures', 'Algorithms', 'Core Subjects', 'Web Development', 'Databases'
-];
-
-const progTopics = {
-  'Data Structures': ['Arrays', 'Linked Lists', 'Stacks', 'Trees', 'Graphs'],
-  'Algorithms': ['Sorting', 'Searching', 'Dynamic Programming', 'Greedy', 'Backtracking'],
-  'Core Subjects': ['Operating Systems', 'Computer Networks', 'DBMS', 'OOPS', 'Software Engineering'],
-  'Web Development': ['HTML/CSS', 'JavaScript', 'React', 'Node.js', 'System Design'],
-  'Databases': ['SQL Constraints', 'Joins', 'Normalization', 'NoSQL', 'Transactions']
-};
-
-const companyCategories = [
-  'Product Based (FAANG)', 'Service Based', 'Startups/Unicorns'
-];
-
-const companyTopics = {
-  'Product Based (FAANG)': ['Google', 'Amazon', 'Microsoft', 'Apple', 'Netflix'],
-  'Service Based': ['TCS Ninja', 'Infosys', 'Capgemini', 'Wipro WILP', 'Cognizant GenC'],
-  'Startups/Unicorns': ['Zoho', 'Zerodha', 'Cure.fit', 'Razorpay', 'Swiggy']
-};
-
-const resourceCategories = [
-  'Coding Platforms', 'Video Channels', 'Mock Exams', 'Syllabus Roadmaps'
-];
-
-const resourceTopics = {
-  'Coding Platforms': [
-    { name: 'LeetCode', url: 'https://leetcode.com', external: true },
-    { name: 'GeeksForGeeks', url: 'https://www.geeksforgeeks.org', external: true },
-    { name: 'HackerRank', url: 'https://www.hackerrank.com', external: true },
-    { name: 'Codeforces', url: 'https://codeforces.com', external: true },
-    { name: 'Coding Ninjas', url: 'https://www.codingninjas.com', external: true }
+const tabCategories = {
+  "AI Study Studio": [
+    "PDF Document Hub",
+    "AI Tutor & Summaries",
+    "Smart Revision",
   ],
-  'Video Channels': [
-    { name: 'TakeUForward', url: 'https://www.youtube.com/@takeUforward', external: true },
-    { name: 'NeetCode', url: 'https://www.youtube.com/@NeetCode', external: true },
-    { name: 'freeCodeCamp', url: 'https://www.youtube.com/@freecodecamp', external: true },
-    { name: 'CS50', url: 'https://www.youtube.com/@cs50', external: true },
-    { name: 'William Fiset', url: 'https://www.youtube.com/@WilliamFiset-videos', external: true }
+  Aptitude: [
+    "Quantitative Aptitude",
+    "Logical Reasoning",
+    "Data Interpretation",
+    "Verbal Ability",
   ],
-  'Mock Exams': [
-    { name: 'Aptitude Mock Test', url: '/practice/Aptitude', external: false },
-    { name: 'DSA Final Exam', url: '/test', external: false },
-    { name: 'Core Computing Mock', url: '/practice/OS', external: false },
-    { name: 'Logical Reasoning Mock', url: '/practice/Verbal', external: false },
-    { name: 'Full System Mock', url: '/test', external: false }
+  Programming: [
+    "Data Structures",
+    "Algorithms",
+    "Core Subjects",
+    "Databases",
   ],
-  'Syllabus Roadmaps': [
-    { name: 'Data Structures Roadmap', url: '/roadmaps', external: false, state: { focusSubject: 'DSA' } },
-    { name: 'Operating Systems', url: '/roadmaps', external: false, state: { focusSubject: 'OS' } },
-    { name: 'Computer Networks', url: '/roadmaps', external: false, state: { focusSubject: 'CN' } },
-    { name: 'DBMS Design', url: '/roadmaps', external: false, state: { focusSubject: 'DBMS' } },
-    { name: 'System Design Patterns', url: '/roadmaps', external: false, state: { focusSubject: 'OOPS' } }
-  ]
+  "Company Specific": [
+    "Product Based (FAANG)",
+    "Service Based",
+    "Startups/Unicorns",
+  ],
 };
 
-const companyMarquee1 = [
-  { name: 'Infosys', color: '#0f76bc' }, { name: 'Capgemini', color: '#0070ad' }, 
-  { name: 'Accenture', color: '#a100ff' }, { name: 'Deloitte', color: '#86bc25' }, 
-  { name: 'MulticoreWare', color: '#2563eb' }, { name: 'Wipro WILP', color: '#0ea5e9' },
-  { name: 'Zoho', color: '#16a34a' }, { name: 'Cognizant GenC', color: '#0033a0' },
-  { name: 'TCS Ninja', color: '#e7152b' }
-];
-
-const companyMarquee2 = [
-  { name: 'Wipro WILP', color: '#0ea5e9' }, { name: 'Accenture', color: '#a100ff' }, 
-  { name: 'Cognizant GenC', color: '#0033a0' }, { name: 'Deloitte', color: '#86bc25' }, 
-  { name: 'Capgemini', color: '#0070ad' }, { name: 'Zoho', color: '#16a34a' },
-  { name: 'TCS Digital', color: '#e7152b' }, { name: 'Cognizant GenC Next', color: '#0033a0' },
-  { name: 'TCS NQT', color: '#e7152b' }
-];
+const tabItems = {
+  "PDF Document Hub": [
+    { name: "Upload & Manage Academic PDFs", url: "/documents" },
+    { name: "Embedded Document Reader", url: "/documents" },
+    { name: "Your Learning Analytics Dashboard", url: "/dashboard" },
+  ],
+  "AI Tutor & Summaries": [
+    { name: "Chat with Your PDF Documents (Gemini AI)", url: "/documents" },
+    { name: "One-Click Structured Summaries", url: "/documents" },
+    { name: "Deep Concept Explainer", url: "/documents" },
+  ],
+  "Smart Revision": [
+    { name: "Auto-Generated Flashcard Sets", url: "/flashcards" },
+    { name: "AI Multiple-Choice Quiz Generator", url: "/documents" },
+    { name: "Placement Readiness Analyzer", url: "/assessment" },
+  ],
+  "Quantitative Aptitude": ["Ages", "Percentages", "Averages", "Profit and Loss", "Time and Work"],
+  "Logical Reasoning": ["Blood Relations", "Direction Sense", "Coding-Decoding", "Number Series"],
+  "Data Interpretation": ["Bar Graphs", "Line Charts", "Pie Charts", "Tabular Data"],
+  "Verbal Ability": ["Synonyms", "Antonyms", "Sentence Reading", "Comprehension"],
+  "Data Structures": ["Arrays", "Linked Lists", "Stacks", "Trees", "Graphs"],
+  Algorithms: ["Sorting", "Searching", "Dynamic Programming", "Greedy"],
+  "Core Subjects": ["Operating Systems", "Computer Networks", "DBMS", "OOPS"],
+  Databases: ["SQL Constraints", "Joins", "Normalization", "Transactions"],
+  "Product Based (FAANG)": ["Google", "Amazon", "Microsoft", "Apple", "Netflix"],
+  "Service Based": ["TCS Ninja", "Infosys", "Capgemini", "Wipro WILP", "Cognizant GenC"],
+  "Startups/Unicorns": ["Zoho", "Zerodha", "Razorpay", "Swiggy"],
+};
 
 const faqData = [
-  { question: 'Is PlaceReady completely free to use?', answer: 'Yes! Our fundamental mission is to provide premium placement preparation without aggressive paywalls.' },
-  { question: 'How is the Placement Readiness Score calculated?', answer: 'Your score leverages an algorithm analyzing your mock test performances, technical proficiency, and historical problem-solving metrics.' },
-  { question: 'Can I contribute specific interview questions?', answer: 'Absolutely. Navigating to the Company Prep section allows you to submit recent interview questions which are curated directly into the database.' },
-  { question: 'Are the roadmaps updated for 2026?', answer: 'Yes, all syllabus roadmaps and company specific domains are constantly iterated to match current industry trends and massive hiring shifts.' }
+  {
+    question: "What is SmartLearn?",
+    answer:
+      "SmartLearn is an all-in-one AI Academic Support & Placement Preparation platform. Upload academic PDFs to chat with Gemini AI, generate summaries, flashcards, and quizzes — and sharpen your career readiness with CS roadmaps, coding challenges, and company prep.",
+  },
+  {
+    question: "How does the AI Document Studio work?",
+    answer:
+      "Upload any lecture PDF or notes. SmartLearn parses and chunks the text automatically so you can ask context-grounded questions, generate structured summaries, create study flashcards, and take AI-generated MCQ quizzes.",
+  },
+  {
+    question: "Are my placement tests and roadmaps still included?",
+    answer:
+      "Yes! All Placement Readiness features — Profile Readiness Analysis, Proctored Technical Tests, CS Core Roadmaps, Judge0 Coding Arena, and Company-Specific Question Banks — are integrated right inside SmartLearn.",
+  },
+  {
+    question: "Is SmartLearn free for students?",
+    answer:
+      "Yes, SmartLearn is built to empower students with unified AI study tools and structured technical preparation in one workspace.",
+  },
 ];
-
-// --- COMPONENT ---
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeTopTab, setActiveTopTab] = useState('Aptitude');
-  const [activeSideTab, setActiveSideTab] = useState('Quantitative Aptitude');
+  const { isAuthenticated } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTopTab, setActiveTopTab] = useState("AI Study Studio");
+  const [activeSideTab, setActiveSideTab] = useState("PDF Document Hub");
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
-  const toggleFaq = (index) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
-
   const smartNavigate = (rawQuery) => {
-    const query = rawQuery.trim().toLowerCase();
-    if (!query) return;
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) return;
 
-    // 1. Check if the query matches a Company name
-    const allKnownCompanies = [...companyMarquee1, ...companyMarquee2].map(c => c.name);
-    let matchedCompany = allKnownCompanies.find(c => c.toLowerCase().includes(query) || query.includes(c.toLowerCase()));
-    
-    // Also check localStorage for newly contributed custom companies
-    const storedData = localStorage.getItem('companyQuestions');
-    if (storedData && !matchedCompany) {
-       const parsed = JSON.parse(storedData);
-       const found = parsed.find(c => c.name.toLowerCase().includes(query) || query.includes(c.name.toLowerCase()));
-       if (found) matchedCompany = found.name;
+    if (q.includes("pdf") || q.includes("doc") || q.includes("chat") || q.includes("summary")) {
+      navigate("/documents");
+      return;
     }
-
-    if (matchedCompany) {
-        navigate('/company-prep', { state: { focusCompany: matchedCompany } });
-        return;
+    if (q.includes("flashcard")) {
+      navigate("/flashcards");
+      return;
     }
-
-    // 2. Check if the query matches a Subject Roadmap
+    if (q.includes("coding") || q.includes("arena") || q.includes("problem")) {
+      navigate("/coding-challenges");
+      return;
+    }
+    if (q.includes("google") || q.includes("amazon") || q.includes("tcs") || q.includes("zoho") || q.includes("infosys") || q.includes("wipro")) {
+      navigate("/company-prep", { state: { focusCompany: rawQuery } });
+      return;
+    }
     const subjectMap = {
-      'os': 'OS', 'operating': 'OS', 'system': 'OS',
-      'cn': 'CN', 'network': 'CN',
-      'dbms': 'DBMS', 'database': 'DBMS', 'sql': 'DBMS',
-      'oop': 'OOPS', 'object': 'OOPS',
-      'dsa': 'DSA', 'data structure': 'DSA', 'algorithm': 'DSA', 'coding': 'DSA'
+      os: "OS",
+      operating: "OS",
+      cn: "CN",
+      network: "CN",
+      dbms: "DBMS",
+      database: "DBMS",
+      oop: "OOPS",
+      dsa: "DSA",
     };
-
-    let mappedSubject = null;
-    for (const [key, val] of Object.entries(subjectMap)) {
-      if (query.includes(key)) {
-         mappedSubject = val;
-         break;
+    for (const [k, v] of Object.entries(subjectMap)) {
+      if (q.includes(k)) {
+        navigate("/roadmaps", { state: { focusSubject: v } });
+        return;
       }
     }
-
-    if (mappedSubject) {
-       navigate('/roadmaps', { state: { focusSubject: mappedSubject } });
-       return;
-    }
-
-    // Default fallback to DSA if nothing specific is found
-    navigate(`/roadmaps`, { state: { focusSubject: 'DSA' } });
+    navigate("/documents");
   };
 
   const handleSearch = (e) => {
@@ -167,238 +160,316 @@ const LandingPage = () => {
     smartNavigate(searchQuery);
   };
 
-  const getActiveCategories = () => {
-    switch(activeTopTab) {
-      case 'Aptitude': return aptitudeCategories;
-      case 'Programming': return progCategories;
-      case 'Company Specific': return companyCategories;
-      case 'Resources': return resourceCategories;
-      default: return aptitudeCategories;
-    }
-  };
-
-  const getActiveTopics = () => {
-    switch(activeTopTab) {
-      case 'Aptitude': return quantTopics[activeSideTab] || quantTopics['Quantitative Aptitude'];
-      case 'Programming': return progTopics[activeSideTab] || progTopics['Data Structures'];
-      case 'Company Specific': return companyTopics[activeSideTab] || companyTopics['Product Based (FAANG)'];
-      case 'Resources': return resourceTopics[activeSideTab] || resourceTopics['Coding Platforms'];
-      default: return [];
-    }
-  };
+  const categories = tabCategories[activeTopTab] || [];
+  const items = tabItems[activeSideTab] || [];
 
   return (
-    <div style={{ paddingBottom: '5rem', overflowX: 'hidden' }}>
-      
-      {/* 1. HERO SECTION */}
-      <section style={{ 
-        minHeight: '80vh', display: 'flex', flexDirection: 'column', 
-        justifyContent: 'center', alignItems: 'center', textAlign: 'center',
-        padding: '0 2rem', position: 'relative'
-      }}>
-        {/* Abstract Background Grid Simulation */}
-        <div style={{
-          position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1,
-          backgroundSize: '40px 40px',
-          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)'
-        }} />
-        <div style={{
-          position: 'absolute', top: '20%', left: '50%', transform: 'translate(-50%, -50%)',
-          width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(190, 242, 100, 0.05) 0%, transparent 70%)',
-          zIndex: -1, pointerEvents: 'none'
-        }} />
+    <div className="min-h-screen bg-linear-to-b from-slate-50 via-white to-emerald-50/30 text-slate-900">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-linear-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-500/20">
+              <BrainCircuit className="w-5 h-5 text-white" strokeWidth={2.4} />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              Smart<span className="text-emerald-600">Learn</span>
+            </span>
+          </Link>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <h1 style={{ fontSize: '4.5rem', fontWeight: 700, lineHeight: 1.1, marginBottom: '2rem', maxWidth: '1000px', margin: '0 auto 3rem' }}>
-            <span style={{ color: '#bef264' }}>Master the skills</span> <span style={{ color: '#e2e8f0' }}>that matter and unlock your true potential.</span>
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+            <Link to="/documents" className="hover:text-emerald-600 transition-colors">
+              AI Documents
+            </Link>
+            <Link to="/flashcards" className="hover:text-emerald-600 transition-colors">
+              Flashcards
+            </Link>
+            <Link to="/roadmaps" className="hover:text-emerald-600 transition-colors">
+              Roadmaps
+            </Link>
+            <Link to="/coding-challenges" className="hover:text-emerald-600 transition-colors">
+              Coding Arena
+            </Link>
+            <Link to="/company-prep" className="hover:text-emerald-600 transition-colors">
+              Company Prep
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            {isAuthenticated ? (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-linear-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold shadow-md shadow-emerald-500/25 hover:from-emerald-600 hover:to-teal-600 transition-all"
+              >
+                Open Dashboard <ArrowRight className="w-4 h-4" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-linear-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold shadow-md shadow-emerald-500/25 hover:from-emerald-600 hover:to-teal-600 transition-all"
+                >
+                  Get Started <ArrowRight className="w-4 h-4" />
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-6 pt-16 pb-20 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            AI-Based Academic Support & Placement Platform
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight mb-6">
+            Study Smarter with{" "}
+            <span className="bg-linear-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent">
+              SmartLearn AI
+            </span>
+            <br />
+            &amp; Ace Every Placement.
           </h1>
 
-          <form onSubmit={handleSearch} style={{ display: 'flex', width: '100%', maxWidth: '750px', margin: '0 auto 3rem', background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', padding: '0 1.5rem', color: 'var(--text-muted)' }}>
-              <Search size={24} />
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
+            Upload your academic PDFs to chat with Gemini AI, generate instant summaries,
+            flashcards, and quizzes — paired with CS roadmaps, coding challenges, and readiness analytics.
+          </p>
+
+          {/* Search Bar */}
+          <form
+            onSubmit={handleSearch}
+            className="flex max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden mb-8"
+          >
+            <div className="flex items-center pl-5 text-slate-400">
+              <Search className="w-5 h-5" />
             </div>
-            <input 
-              type="text" 
+            <input
+              type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search aptitude, coding, companies, or more..."
-              style={{ flex: 1, background: 'transparent', border: 'none', color: '#fff', fontSize: '1.2rem', padding: '1.5rem 0', outline: 'none' }}
+              placeholder="Search AI PDF Chat, Flashcards, DSA, Operating Systems, Google..."
+              className="flex-1 px-4 py-4 text-sm sm:text-base text-slate-900 bg-transparent outline-none"
             />
-            <button type="submit" style={{ background: '#bef264', color: '#0f172a', fontWeight: 600, fontSize: '1.1rem', padding: '0 2.5rem', border: 'none', cursor: 'pointer', transition: 'background 0.2s' }} onMouseEnter={e => e.target.style.background = '#d9f99d'} onMouseLeave={e => e.target.style.background = '#bef264'}>
-              Search
+            <button
+              type="submit"
+              className="px-6 sm:px-8 bg-linear-to-r from-emerald-500 to-teal-500 text-white font-semibold text-sm sm:text-base hover:from-emerald-600 hover:to-teal-600 transition-all cursor-pointer"
+            >
+              Explore
             </button>
           </form>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', maxWidth: '900px', margin: '0 auto' }}>
-             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontWeight: 500, marginRight: '1rem' }}>
-               <TrendingUp size={20} />
-               <span>Trending</span>
-             </div>
-             {trendingTopics.map(topic => (
-               <button 
-                 key={topic} 
-                 onClick={() => smartNavigate(topic)}
-                 style={{ 
-                   background: '#1e293b', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.05)', 
-                   padding: '0.6rem 1.25rem', borderRadius: '30px', fontSize: '0.95rem', cursor: 'pointer', transition: 'all 0.2s' 
-                 }}
-                 onMouseEnter={e => { e.target.style.background = '#334155'; e.target.style.color = '#fff'; }}
-                 onMouseLeave={e => { e.target.style.background = '#1e293b'; e.target.style.color = '#cbd5e1'; }}
-               >
-                 {topic}
-               </button>
-             ))}
+          {/* Trending pills */}
+          <div className="flex items-center justify-center gap-2 flex-wrap max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-2">
+              <TrendingUp className="w-4 h-4 text-emerald-600" /> Trending:
+            </span>
+            {trendingTopics.map((topic) => (
+              <button
+                key={topic}
+                onClick={() => smartNavigate(topic)}
+                className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 transition-all cursor-pointer"
+              >
+                {topic}
+              </button>
+            ))}
           </div>
         </motion.div>
+
+        {/* Core SmartLearn + Placement Feature Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16 text-left">
+          {[
+            {
+              icon: FileText,
+              title: "PDF AI Workspace",
+              desc: "Upload notes & textbooks, read inline, and chat with context-aware Gemini AI.",
+              to: "/documents",
+              color: "from-emerald-400 to-teal-500",
+            },
+            {
+              icon: BookOpen,
+              title: "AI Flashcards & Quizzes",
+              desc: "Generate revision flashcards and MCQ practice quizzes from any PDF in seconds.",
+              to: "/flashcards",
+              color: "from-blue-400 to-cyan-500",
+            },
+            {
+              icon: Target,
+              title: "Readiness Analyzer",
+              desc: "Evaluate CGPA, projects, and proctored CS test scores to spot skill gaps.",
+              to: "/assessment",
+              color: "from-purple-400 to-pink-500",
+            },
+            {
+              icon: Code2,
+              title: "Coding & Company Prep",
+              desc: "Solve coding problems in an online IDE and master company-specific interview banks.",
+              to: "/coding-challenges",
+              color: "from-amber-400 to-orange-500",
+            },
+          ].map((card) => (
+            <Link
+              key={card.title}
+              to={card.to}
+              className="group bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all"
+            >
+              <div
+                className={`w-11 h-11 rounded-xl bg-linear-to-br ${card.color} flex items-center justify-center text-white mb-4 shadow-md group-hover:scale-110 transition-transform`}
+              >
+                <card.icon className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">{card.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{card.desc}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* 2. PLACEMENT ESSENTIALS */}
-      <section style={{ padding: '6rem 2rem' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: '3rem', fontWeight: 700, marginBottom: '1rem' }}>Placement Essentials</h2>
-          <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>Start preparing with our unique features a process designed to help you land a job at top companies!</p>
+      {/* Interactive Explorer */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">
+            Everything in One Unified Platform
+          </h2>
+          <p className="text-slate-600 text-sm">
+            Switch between SmartLearn AI Study tools and Placement Readiness tracks
+          </p>
         </div>
 
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          {/* Top Tabs */}
-          <div style={{ display: 'flex', borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: '3rem' }}>
-            {essentialsTabs.map(tab => (
-              <button 
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/40 overflow-hidden">
+          <div className="flex border-b border-slate-200 overflow-x-auto">
+            {essentialsTabs.map((tab) => (
+              <button
                 key={tab}
                 onClick={() => {
                   setActiveTopTab(tab);
-                  if (tab === 'Aptitude') setActiveSideTab(aptitudeCategories[0]);
-                  if (tab === 'Programming') setActiveSideTab(progCategories[0]);
-                  if (tab === 'Company Specific') setActiveSideTab(companyCategories[0]);
-                  if (tab === 'Resources') setActiveSideTab(resourceCategories[0]);
+                  setActiveSideTab(tabCategories[tab][0]);
                 }}
-                style={{
-                  flex: 1, padding: '1.5rem', background: 'transparent', border: 'none', borderBottom: activeTopTab === tab ? '3px solid #bef264' : '3px solid transparent',
-                  color: activeTopTab === tab ? '#bef264' : '#94a3b8', fontSize: '1.25rem', fontWeight: 500, cursor: 'pointer', transition: 'all 0.2s'
-                }}
+                className={`flex-1 min-w-36 py-4 px-5 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
+                  activeTopTab === tab
+                    ? "border-emerald-500 text-emerald-600 bg-emerald-50/40"
+                    : "border-transparent text-slate-500 hover:text-slate-800"
+                }`}
               >
                 {tab}
               </button>
             ))}
           </div>
 
-          {/* Two-Column Explorer */}
-          <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: '3rem', minHeight: '500px' }}>
-            
-            {/* Left Vertical Tabs */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', border: '1px solid rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '12px', background: 'rgba(15, 23, 42, 0.4)' }}>
-              {getActiveCategories().map(cat => (
-                <button 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
+            <div className="space-y-2 border-r-0 md:border-r border-slate-100 md:pr-6">
+              {categories.map((cat) => (
+                <button
                   key={cat}
                   onClick={() => setActiveSideTab(cat)}
-                  style={{
-                    padding: '1.25rem', textAlign: 'left', background: activeSideTab === cat ? 'linear-gradient(90deg, #f1f5f9 0%, #cbd5e1 100%)' : 'transparent',
-                    color: activeSideTab === cat ? '#0f172a' : '#94a3b8', border: 'none', borderRadius: '6px', fontSize: '1rem', fontWeight: activeSideTab === cat ? 600 : 400,
-                    cursor: 'pointer', transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={e => { if(activeSideTab !== cat) e.target.style.color = '#fff' }}
-                  onMouseLeave={e => { if(activeSideTab !== cat) e.target.style.color = '#94a3b8' }}
+                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                    activeSideTab === cat
+                      ? "bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-md"
+                      : "text-slate-600 hover:bg-slate-100"
+                  }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
 
-            {/* Right Logic Grid */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignContent: 'start' }}>
-               {getActiveTopics().map((topic, index) => {
-                 const isObject = typeof topic === 'object';
-                 const label = isObject ? topic.name : topic;
-                 
-                 let handleClick = () => navigate(`/quiz/${encodeURIComponent(topic)}`);
-                 let displayLabel = `${label} Assessment (5 Questions)`;
-
-                 if (activeTopTab === 'Company Specific') {
-                   handleClick = () => navigate('/company-prep', { state: { focusCompany: label } });
-                   displayLabel = `${label} Interview Prep`;
-                 } else if (activeTopTab === 'Resources') {
-                   handleClick = () => {
-                     if (topic.external) {
-                       window.open(topic.url, '_blank');
-                     } else {
-                       navigate(topic.url, topic.state ? { state: topic.state } : {});
-                     }
-                   };
-                   displayLabel = label;
-                 }
-
-                 return (
-                   <button
-                     key={index}
-                     onClick={handleClick}
-                     style={{
-                       background: 'rgba(255,255,255,0.02)', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.1)',
-                       padding: '1.5rem 1rem', borderRadius: '8px', fontSize: '1.1rem', fontWeight: 500, cursor: 'pointer',
-                       display: 'flex', justifyContent: 'center', alignItems: 'center', textAlign: 'center', transition: 'all 0.2s', width: '100%'
-                     }}
-                     onMouseEnter={e => { e.currentTarget.style.borderColor = '#bef264'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.transform = 'translateY(-2px)' }}
-                     onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = '#cbd5e1'; e.currentTarget.style.transform = 'translateY(0)' }}
-                   >
-                     {displayLabel}
-                   </button>
-                 );
-               })}
+            <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
+              {items.map((item, idx) => {
+                const isObj = typeof item === "object";
+                const label = isObj ? item.name : item;
+                const onClick = () => {
+                  if (isObj) {
+                    navigate(item.url);
+                  } else if (activeTopTab === "Company Specific") {
+                    navigate("/company-prep", { state: { focusCompany: label } });
+                  } else {
+                    navigate(`/quiz/${encodeURIComponent(label)}`);
+                  }
+                };
+                return (
+                  <button
+                    key={idx}
+                    onClick={onClick}
+                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-emerald-400 text-left text-sm font-semibold text-slate-800 flex items-center justify-between transition-all cursor-pointer"
+                  >
+                    <span>
+                      {isObj || activeTopTab === "Company Specific"
+                        ? label
+                        : `${label} Quiz`}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-emerald-600" />
+                  </button>
+                );
+              })}
             </div>
-
           </div>
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="max-w-4xl mx-auto px-6 py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-slate-500 text-sm">
+            Learn how SmartLearn unifies AI learning with placement readiness
+          </p>
+        </div>
 
-
-      {/* 3. FAQ SECTION */}
-      <section style={{ padding: '6rem 2rem', background: 'rgba(15, 23, 42, 0.4)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '1rem' }}>Frequently Asked Questions</h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>Everything you need to know about the platform.</p>
-          </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {faqData.map((faq, index) => {
-               const isOpen = openFaqIndex === index;
-               return (
-                 <div key={index} style={{ border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', background: '#1e293b', overflow: 'hidden', transition: 'all 0.3s' }}>
-                   <button 
-                     onClick={() => toggleFaq(index)}
-                     style={{ 
-                       width: '100%', padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-                       background: 'transparent', border: 'none', color: isOpen ? '#bef264' : '#fff', fontSize: '1.15rem', 
-                       fontWeight: 500, cursor: 'pointer', textAlign: 'left', transition: 'color 0.2s' 
-                     }}
-                   >
-                     <span>{faq.question}</span>
-                     <motion.div animate={{ rotate: isOpen ? 90 : 0 }} transition={{ duration: 0.2 }} style={{ color: 'var(--text-muted)' }}>
-                       <ChevronRight size={20} />
-                     </motion.div>
-                   </button>
-                   <AnimatePresence>
-                     {isOpen && (
-                       <motion.div 
-                         initial={{ height: 0, opacity: 0 }} 
-                         animate={{ height: 'auto', opacity: 1 }} 
-                         exit={{ height: 0, opacity: 0 }} 
-                         transition={{ duration: 0.2 }}
-                         style={{ padding: '0 1.5rem 1.5rem', color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '1.05rem' }}
-                       >
-                         {faq.answer}
-                       </motion.div>
-                     )}
-                   </AnimatePresence>
-                 </div>
-               );
-            })}
-          </div>
+        <div className="space-y-3">
+          {faqData.map((faq, idx) => {
+            const isOpen = openFaqIndex === idx;
+            return (
+              <div
+                key={idx}
+                className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+              >
+                <button
+                  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left font-semibold text-slate-900 hover:text-emerald-600 cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <ChevronRight
+                    className={`w-5 h-5 text-slate-400 transition-transform ${
+                      isOpen ? "rotate-90 text-emerald-600" : ""
+                    }`}
+                  />
+                </button>
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="px-6 pb-4 text-sm text-slate-600 leading-relaxed"
+                    >
+                      {faq.answer}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </section>
 
+      <footer className="border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+        SmartLearn — AI Academic Support &amp; Placement Readiness Platform
+      </footer>
     </div>
   );
 };

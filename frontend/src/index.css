@@ -1,90 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
-:root {
-  --bg-primary: #0A0A0A;
-  --bg-secondary: #141414;
-  --bg-card: rgba(25, 25, 25, 0.7);
-  --text-main: #FFFFFF;
-  --text-muted: #A1A1AA;
-  --accent-primary: #3B82F6; /* Bright Blue */
-  --accent-secondary: #8B5CF6; /* Purple */
-  --accent-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Urbanist", "Outfit", sans-serif;
+  --breakpoint-3xl: 1920px;
+  --color-primary: #10b981;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+  }
+
+  body {
+    background-color: #fcfbfc;
+    color: #0f172a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Scoped dark glassmorphism workspace for integrated Placement & Coding modules */
+.placement-workspace {
+  --bg-primary: #0a0f1c;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.85);
+  --text-main: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #10b981;
+  --accent-secondary: #14b8a6;
+  --accent-gradient: linear-gradient(135deg, #10b981, #06b6d4);
   --border-color: rgba(255, 255, 255, 0.1);
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  
-  --font-main: 'Outfit', sans-serif;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 45%),
+              radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.1), transparent 45%),
+              #090d16;
+  color: #f8fafc;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  min-height: calc(100vh - 7.5rem);
+  font-family: 'Outfit', 'Urbanist', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-main);
-  background-color: var(--bg-primary);
-  color: var(--text-main);
-  line-height: 1.6;
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-}
-
-/* Add a cool blurry background blob effect */
-body::before {
-  content: '';
-  position: fixed;
-  top: -10vw;
-  left: -10vw;
-  width: 40vw;
-  height: 40vw;
-  background: var(--accent-primary);
-  filter: blur(150px);
-  border-radius: 50%;
-  opacity: 0.15;
-  z-index: -1;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  bottom: -10vw;
-  right: -10vw;
-  width: 30vw;
-  height: 30vw;
-  background: var(--accent-secondary);
-  filter: blur(150px);
-  border-radius: 50%;
-  opacity: 0.15;
-  z-index: -1;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-ul {
-  list-style: none;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-}
-
-/* Glassmorphism Classes */
-.glass-panel {
+.placement-workspace .glass-panel {
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -94,142 +57,91 @@ button {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-/* Typography Enhancements */
-.text-gradient {
+.placement-workspace .text-gradient {
   background: var(--accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-muted {
+.placement-workspace .text-muted {
   color: var(--text-muted);
 }
 
-/* Layout Utilities */
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Buttons */
-.btn-primary {
+.placement-workspace .btn-primary {
   background: var(--accent-gradient);
-  color: white;
-  padding: 0.875rem 2rem;
-  border-radius: 9999px; /* Pill shape */
-  font-weight: 600;
-  font-size: 1.1rem;
+  color: #06281e;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 1rem;
   transition: transform 0.2s, box-shadow 0.2s;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  cursor: pointer;
 }
 
-.btn-primary:hover {
+.placement-workspace .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
 }
 
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+.placement-workspace .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-color);
-  color: white;
-  padding: 0.875rem 2rem;
+  color: #ffffff;
+  padding: 0.75rem 1.75rem;
   border-radius: 9999px;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1rem;
   transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+.placement-workspace .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
   transform: translateY(-2px);
 }
 
-/* Form inputs */
-.form-group {
+.placement-workspace .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
-.form-label {
+.placement-workspace .form-label {
   font-weight: 500;
-  color: var(--text-main);
+  color: #e2e8f0;
   font-size: 0.95rem;
 }
 
-.form-input, .form-select {
+.placement-workspace .form-input,
+.placement-workspace .form-select {
   width: 100%;
   padding: 0.875rem 1rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color);
-  color: white;
+  color: #ffffff;
   font-family: inherit;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-select option {
-  background-color: var(--bg-secondary);
-  color: var(--text-main);
+.placement-workspace .form-select option {
+  background-color: #111827;
+  color: #ffffff;
 }
 
-.form-input:focus, .form-select:focus {
+.placement-workspace .form-input:focus,
+.placement-workspace .form-select:focus {
   outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-.form-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
-}
-
-/* App specific layouts */
-.navbar {
-  padding: 1.5rem 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-
-/* Remove standard Vite minimal CSS reset conflicts */
-#root {
-  width: 100%;
-  margin: 0;
-  padding: 0;
+.placement-workspace .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
 }

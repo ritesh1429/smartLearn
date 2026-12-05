@@ -93,7 +93,7 @@ const TechnicalTest = () => {
       document.exitFullscreen().catch(err => console.error(err));
     }
 
-    navigate('/dashboard', { state: { profileData, techScores: scaledScores } });
+    navigate('/readiness', { state: { profileData, techScores: scaledScores } });
   };
 
   const calculateScoresRef = useRef(calculateScores);
